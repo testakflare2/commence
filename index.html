@@ -427,6 +427,8 @@
       font-weight: 500;
       line-height: 1.6;
     }
+    .btn-tg { background-color: #1d8fcf; color: #ffffff; }
+    .btn-tg:hover { background-color: #1878ae; }
   </style>
 </head>
 <body>
@@ -527,6 +529,14 @@
           </div>
         </div>
       </details>
+    </section>
+
+    <section class="card">
+      <p class="step-note">برای دریافت آخرین اطلاعات و به‌روزرسانی اشتراک، حتماً در کانال تلگرام ما عضو شوید.</p>
+      <a id="tg-btn" class="btn btn-tg" href="#" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2l-11 6.9-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg>
+        <span>عضویت در کانال تلگرام</span>
+      </a>
     </section>
 
     <footer>
@@ -696,8 +706,7 @@
       step1Btn.removeAttribute("aria-disabled");
       step1BtnText.textContent = "۱. دانلود برنامه";
 
-      const persianSize = toPersianDigits(sizeMB);
-      step1Meta.textContent = `نسخه: ${tagName} • حجم: ${persianSize} مگابایت`;
+      step1Meta.textContent = "آخرین نسخه‌ی برنامه‌ی PattNG";
       fallbackNote.style.display = "none";
     }
 
@@ -759,6 +768,7 @@
     }
 
     function init() {
+      document.getElementById("tg-btn").href = _d("aHR0cHM6Ly90Lm1lL1ZQTkhVQkE=");
       if (checkInAppBrowser()) {
         const inAppBanner = document.getElementById("in-app-banner");
         if (inAppBanner) {
