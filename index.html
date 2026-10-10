@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>راهنمای اتصال به اینترنت</title>
+  <style>
+    
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --border-card: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-hint: #475569;
+
+      --btn-step1-bg: #1d4ed8;
+      --btn-step1-hover: #1e40af;
+      --btn-step1-active: #172554;
+      --btn-step1-text: #ffffff;
+
+      --btn-step2-bg: #047857;
+      --btn-step2-hover: #065f46;
+      --btn-step2-active: #022c22;
+      --btn-step2-text: #ffffff;
+
+      --btn-copy-bg: #334155;
+      --btn-copy-hover: #1e293b;
+      --btn-copy-active: #0f172a;
+      --btn-copy-text: #ffffff;
+
+      --box-instruction-bg: #eff6ff;
+      --box-instruction-border: #93c5fd;
+      --box-instruction-text: #1e3a8a;
+
+      --banner-warn-bg: #fffbeb;
+      --banner-warn-border: #f59e0b;
+      --banner-warn-text: #78350f;
+
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #7f1d1d;
+
+      --success-badge-bg: #ecfdf5;
+      --success-badge-border: #10b981;
+      --success-badge-text: #065f46;
+
+      --focus-ring: #2563eb;
+      --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        
+        --bg-page: #0b0f19;
+        --bg-card: #141c2e;
+        --border-card: #2d3b55;
+        --text-main: #f8fafc;
+        --text-muted: #cbd5e1;
+        --text-hint: #94a3b8;
+
+        --btn-step1-bg: #2563eb;
+        --btn-step1-hover: #1d4ed8;
+        --btn-step1-active: #1e40af;
+        --btn-step1-text: #ffffff;
+
+        --btn-step2-bg: #059669;
+        --btn-step2-hover: #047857;
+        --btn-step2-active: #065f46;
+        --btn-step2-text: #ffffff;
+
+        --btn-copy-bg: #475569;
+        --btn-copy-hover: #334155;
+        --btn-copy-active: #1e293b;
+        --btn-copy-text: #ffffff;
+
+        --box-instruction-bg: #172554;
+        --box-instruction-border: #2563eb;
+        --box-instruction-text: #dbeafe;
+
+        --banner-warn-bg: #451a03;
+        --banner-warn-border: #d97706;
+        --banner-warn-text: #fef3c7;
+
+        --error-bg: #450a0a;
+        --error-border: #dc2626;
+        --error-text: #fee2e2;
+
+        --success-badge-bg: #064e3b;
+        --success-badge-border: #10b981;
+        --success-badge-text: #a7f3d0;
+
+        --focus-ring: #60a5fa;
+        --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Vazirmatn", "Tahoma", "Samim", "Shabnam", "Sahel", Arial, sans-serif;
+      font-size: 20px;
+      line-height: 1.65;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      -webkit-text-size-adjust: 100%;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    :focus-visible {
+      outline: 4px solid var(--focus-ring);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 8px 4px 4px 4px;
+    }
+
+    .title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .banner-inapp {
+      background-color: var(--banner-warn-bg);
+      border: 2px solid var(--banner-warn-border);
+      color: var(--banner-warn-text);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .banner-inapp svg {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-card);
+      border-radius: 22px;
+      padding: 22px 20px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .alert-error {
+      background-color: var(--error-bg);
+      border: 2px solid var(--error-border);
+      color: var(--error-text);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .alert-error svg {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 72px;
+      padding: 16px 20px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-family: inherit;
+      text-decoration: none;
+      border-radius: 18px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.1s ease, filter 0.15s ease, background-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:active:not(:disabled):not(.btn-disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-step1 {
+      background-color: var(--btn-step1-bg);
+      color: var(--btn-step1-text);
+    }
+
+    .btn-step1:hover:not(.btn-disabled) {
+      background-color: var(--btn-step1-hover);
+    }
+
+    .btn-step2 {
+      background-color: var(--btn-step2-bg);
+      color: var(--btn-step2-text);
+    }
+
+    .btn-step2:hover {
+      background-color: var(--btn-step2-hover);
+    }
+
+    .btn-copy {
+      background-color: var(--btn-copy-bg);
+      color: var(--btn-copy-text);
+      min-height: 60px;
+      font-size: 1.15rem;
+      margin-top: 6px;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--btn-copy-hover);
+    }
+
+    .btn-disabled,
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn svg {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .meta-text {
+      font-size: 0.95rem;
+      color: var(--text-hint);
+      text-align: center;
+      font-weight: 600;
+      min-height: 24px;
+    }
+
+    .fallback-note {
+      font-size: 0.95rem;
+      color: var(--error-text);
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    .instruction-box {
+      background-color: var(--box-instruction-bg);
+      border: 2px solid var(--box-instruction-border);
+      color: var(--box-instruction-text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+
+    .instruction-box svg {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .step-note {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+      font-weight: 600;
+      padding: 2px 6px;
+    }
+
+    details {
+      border: 2px dashed var(--border-card);
+      border-radius: 18px;
+      background-color: var(--bg-card);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    summary {
+      padding: 16px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "▾";
+      font-size: 1.3rem;
+      transition: transform 0.2s ease;
+      color: var(--text-hint);
+      margin-inline-start: 10px;
+    }
+
+    details[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    details[open] summary {
+      border-bottom: 1px solid var(--border-card);
+    }
+
+    .details-content {
+      padding: 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .manual-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .manual-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      background-color: var(--text-muted);
+      color: var(--bg-card);
+      border-radius: 50%;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .copy-toast {
+      display: none;
+      background-color: var(--success-badge-bg);
+      border: 2px solid var(--success-badge-border);
+      color: var(--success-badge-text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px 8px 24px 8px;
+      color: var(--text-hint);
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <header>
+      <h1 class="title">راهنمای اتصال ساده</h1>
+      <p class="subtitle">برای راه‌اندازی اینترنت، دو مرحله‌ی زیر را انجام دهید:</p>
+    </header>
+
+    <div id="in-app-banner" class="banner-inapp" role="alert" style="display: none;">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div>اگر دکمه‌ها کار نکرد، از منوی بالا «باز کردن در مرورگر» (Open in browser) را بزنید.</div>
+    </div>
+
+    <section class="card" aria-labelledby="step1-heading">
+      <h2 id="step1-heading" style="display: none;">مرحله اول: دانلود برنامه</h2>
+      <a id="step1-btn" class="btn btn-step1 btn-disabled" href="#" role="button" aria-disabled="true" download>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span id="step1-btn-text">در حال آماده‌سازی…</span>
+      </a>
+
+      <div id="step1-meta" class="meta-text" aria-live="polite"></div>
+      <div id="step1-fallback-note" class="fallback-note" style="display: none;">
+        اگر دانلود شروع نشد، از صفحه‌ی بعد فایلی که نامش universal است را بزنید.
+      </div>
+
+      <div class="instruction-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
+        <div>
+          بعد از دانلود، فایل را باز کنید. اگر گوشی پرسید «نصب از منبع ناشناس»، گزینه‌ی «اجازه» را بزنید و «نصب» را بزنید.
+        </div>
+      </div>
+    </section>
+
+    <div id="token-error" class="alert-error" role="alert" style="display: none;">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+        <line x1="12" y1="9" x2="12" y2="13"></line>
+        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+      </svg>
+      <div>این لینک کامل نیست. لطفاً لینک را دوباره از فرستنده بگیرید.</div>
+    </div>
+
+    <section id="step2-section" class="card" aria-labelledby="step2-heading">
+      <h2 id="step2-heading" style="display: none;">مرحله دوم: اتصال و فعال‌سازی</h2>
+      <a id="step2-btn" class="btn btn-step2" href="#" role="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        <span>۲. اتصال و فعال‌سازی</span>
+      </a>
+
+      <p class="step-note">
+        بعد از نصب برنامه، همین صفحه را دوباره باز کنید و این دکمه را بزنید.
+      </p>
+
+      <details id="step2-details">
+        <summary>اگر دکمه‌ی اتصال کار نکرد</summary>
+        <div class="details-content">
+          <button id="copy-btn" type="button" class="btn btn-copy">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-btn-text">کپی لینک اشتراک</span>
+          </button>
+
+          <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">
+            لینک کپی شد! ✓
+          </div>
+
+          <div class="manual-steps">
+            <div class="manual-step-item">
+              <span class="step-badge">۱</span>
+              <span>دکمه‌ی «کپی لینک اشتراک» را در بالا بزنید.</span>
+            </div>
+            <div class="manual-step-item">
+              <span class="step-badge">۲</span>
+              <span>برنامه‌ی PattNG را باز کنید و علامت بعلاوه (+) بالای صفحه را بزنید.</span>
+            </div>
+            <div class="manual-step-item">
+              <span class="step-badge">۳</span>
+              <span>گزینه‌ی «Import config from Clipboard» (وارد کردن از کلیپ‌بورد) را انتخاب کنید.</span>
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <p>اگر مشکلی داشتید، به فرستنده‌ی این لینک پیام بدهید.</p>
+    </footer>
+  </div>
+
+  <script>
+    
+    const _d = t => atob(t);
+    const CONFIG = {
+      GITHUB_OWNER: _d("cGF0dGVybmloYQ=="),
+      GITHUB_REPO: _d("UGF0dE5H"),
+      SUB_URL_TEMPLATE: _d("aHR0cHM6Ly90YW5kZW0tcmljZS1lM2RmLmlzaXJkZW5heWFzaC53b3JrZXJzLmRldi97VE9LRU59"),
+      DEEPLINK_TEMPLATE: _d("djJyYXluZzovL2luc3RhbGwtc3ViP3VybD17VVJMfSN7TkFNRX0="),
+      SUB_NAME: "Family",
+      RELEASES_FALLBACK: _d("aHR0cHM6Ly9naXRodWIuY29tL3BhdHRlcm5paGEvUGF0dE5HL3JlbGVhc2VzL2xhdGVzdA==")
+    };
+
+    function toPersianDigits(num) {
+      if (num === null || num === undefined) return "";
+      return String(num).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function checkInAppBrowser() {
+      const ua = (navigator.userAgent || navigator.vendor || window.opera || "").toLowerCase();
+      return /telegram|instagram|fb_ian|fban|fbav|whatsapp|line|\bwv\b|;\s*wv/.test(ua);
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise((resolve, reject) => {
+        try {
+          const textarea = document.createElement("textarea");
+          textarea.value = text;
+          textarea.style.position = "fixed";
+          textarea.style.left = "-9999px";
+          textarea.style.top = "-9999px";
+          textarea.setAttribute("readonly", "");
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          const success = document.execCommand("copy");
+          document.body.removeChild(textarea);
+          if (success) {
+            resolve();
+          } else {
+            reject(new Error("execCommand copy failed"));
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    let currentSubUrl = "";
+    let currentDeepLink = "";
+
+    function handleToken() {
+      const step2Section = document.getElementById("step2-section");
+      const tokenError = document.getElementById("token-error");
+      const step2Btn = document.getElementById("step2-btn");
+
+      const rawHash = window.location.hash || "";
+      const token = rawHash.replace(/^#+/, "").trim();
+
+      const TOKEN_REGEX = /^[A-Za-z0-9._~\-]{4,200}$/;
+      const isValid = TOKEN_REGEX.test(token);
+
+      if (!isValid) {
+        step2Section.style.display = "none";
+        tokenError.style.display = "flex";
+        currentSubUrl = "";
+        currentDeepLink = "";
+        step2Btn.removeAttribute("href");
+        step2Btn.removeAttribute("data-deeplink");
+        return;
+      }
+
+      step2Section.style.display = "flex";
+      tokenError.style.display = "none";
+
+      currentSubUrl = CONFIG.SUB_URL_TEMPLATE.replace("{TOKEN}", token);
+      currentDeepLink = CONFIG.DEEPLINK_TEMPLATE
+        .replace("{URL}", encodeURIComponent(currentSubUrl))
+        .replace("{NAME}", encodeURIComponent(CONFIG.SUB_NAME));
+
+      step2Btn.href = currentDeepLink;
+      step2Btn.setAttribute("data-deeplink", currentDeepLink);
+    }
+
+    document.getElementById("step2-btn").addEventListener("click", function (e) {
+      if (currentDeepLink) {
+        window.location.href = currentDeepLink;
+      }
+    });
+
+    const copyBtn = document.getElementById("copy-btn");
+    const copyBtnText = document.getElementById("copy-btn-text");
+    const copyToast = document.getElementById("copy-toast");
+    let copyToastTimer = null;
+
+    copyBtn.addEventListener("click", function () {
+      if (!currentSubUrl) return;
+
+      copyTextToClipboard(currentSubUrl)
+        .then(() => {
+          copyBtnText.textContent = "کپی شد! ✓";
+          copyToast.style.display = "block";
+
+          if (copyToastTimer) clearTimeout(copyToastTimer);
+          copyToastTimer = setTimeout(() => {
+            copyBtnText.textContent = "کپی لینک اشتراک";
+            copyToast.style.display = "none";
+          }, 3000);
+        })
+        .catch(() => {
+          copyBtnText.textContent = "خطا در کپی";
+          setTimeout(() => {
+            copyBtnText.textContent = "کپی لینک اشتراک";
+          }, 3000);
+        });
+    });
+
+    const STORAGE_KEY = "rc_v1";
+    const CACHE_TTL_MS = 60 * 60 * 1000;
+
+    function getCachedRelease() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const cached = JSON.parse(raw);
+        if (cached && typeof cached.timestamp === "number" && (Date.now() - cached.timestamp < CACHE_TTL_MS)) {
+          if (cached.downloadUrl && cached.tagName) {
+            return cached;
+          }
+        }
+        return null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setCachedRelease(downloadUrl, tagName, sizeMB) {
+      try {
+        const data = {
+          downloadUrl,
+          tagName,
+          sizeMB,
+          timestamp: Date.now()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+      }
+    }
+
+    function applyReleaseSuccess(downloadUrl, tagName, sizeMB) {
+      const step1Btn = document.getElementById("step1-btn");
+      const step1BtnText = document.getElementById("step1-btn-text");
+      const step1Meta = document.getElementById("step1-meta");
+      const fallbackNote = document.getElementById("step1-fallback-note");
+
+      step1Btn.href = downloadUrl;
+      step1Btn.classList.remove("btn-disabled");
+      step1Btn.removeAttribute("aria-disabled");
+      step1BtnText.textContent = "۱. دانلود برنامه";
+
+      const persianSize = toPersianDigits(sizeMB);
+      step1Meta.textContent = `نسخه: ${tagName} • حجم: ${persianSize} مگابایت`;
+      fallbackNote.style.display = "none";
+    }
+
+    function applyReleaseFallback() {
+      const step1Btn = document.getElementById("step1-btn");
+      const step1BtnText = document.getElementById("step1-btn-text");
+      const step1Meta = document.getElementById("step1-meta");
+      const fallbackNote = document.getElementById("step1-fallback-note");
+
+      step1Btn.href = CONFIG.RELEASES_FALLBACK;
+      step1Btn.classList.remove("btn-disabled");
+      step1Btn.removeAttribute("aria-disabled");
+      step1BtnText.textContent = "۱. دانلود برنامه";
+
+      step1Meta.textContent = "";
+      fallbackNote.style.display = "block";
+    }
+
+    async function loadLatestRelease() {
+      const apiUrl = `https://api.github.com/repos/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/releases/latest`;
+
+      try {
+        const response = await fetch(apiUrl, {
+          headers: {
+            "Accept": "application/vnd.github+json"
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error("GitHub API responded with status " + response.status);
+        }
+
+        const data = await response.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+
+        const matchedAsset = assets.find(asset => {
+          const name = (asset.name || "").toLowerCase();
+          return name.endsWith(_d("X3VuaXZlcnNhbC5hcGs=")) && !name.includes(_d("ZmRyb2lk"));
+        });
+
+        if (!matchedAsset || !matchedAsset.browser_download_url) {
+          throw new Error("No matching universal apk asset found");
+        }
+
+        const sizeMB = (matchedAsset.size / (1024 * 1024)).toFixed(1);
+        const tagName = data.tag_name || "";
+
+        setCachedRelease(matchedAsset.browser_download_url, tagName, sizeMB);
+
+        applyReleaseSuccess(matchedAsset.browser_download_url, tagName, sizeMB);
+      } catch (err) {
+        const cached = getCachedRelease();
+        if (cached) {
+          applyReleaseSuccess(cached.downloadUrl, cached.tagName, cached.sizeMB);
+        } else {
+          applyReleaseFallback();
+        }
+      }
+    }
+
+    function init() {
+      if (checkInAppBrowser()) {
+        const inAppBanner = document.getElementById("in-app-banner");
+        if (inAppBanner) {
+          inAppBanner.style.display = "flex";
+        }
+      }
+
+      const step1Btn = document.getElementById("step1-btn");
+      step1Btn.addEventListener("click", function (e) {
+        if (step1Btn.getAttribute("aria-disabled") === "true") {
+          e.preventDefault();
+        }
+      });
+
+      handleToken();
+      window.addEventListener("hashchange", handleToken);
+
+      loadLatestRelease();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
