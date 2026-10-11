@@ -602,8 +602,20 @@
       const tokenError = document.getElementById("token-error");
       const step2Btn = document.getElementById("step2-btn");
 
-      const rawHash = window.location.hash || "";
-      const token = rawHash.replace(/^#+/, "").trim();
+      const rawHash = (window.location.hash || "").replace(/^#+/, "").trim();
+      const slashIdx = rawHash.indexOf("/");
+      const token = (slashIdx === -1 ? rawHash : rawHash.slice(0, slashIdx)).trim();
+
+      let subName = CONFIG.SUB_NAME;
+      if (slashIdx !== -1) {
+        try {
+          const decoded = decodeURIComponent(rawHash.slice(slashIdx + 1)).trim();
+          if (decoded && decoded.length <= 100) {
+            subName = decoded;
+          }
+        } catch (e) {
+        }
+      }
 
       const TOKEN_REGEX = /^[A-Za-z0-9._~\-]{4,200}$/;
       const isValid = TOKEN_REGEX.test(token);
@@ -624,7 +636,7 @@
       currentSubUrl = CONFIG.SUB_URL_TEMPLATE.replace("{TOKEN}", token);
       currentDeepLink = CONFIG.DEEPLINK_TEMPLATE
         .replace("{URL}", encodeURIComponent(currentSubUrl))
-        .replace("{NAME}", encodeURIComponent(CONFIG.SUB_NAME));
+        .replace("{NAME}", encodeURIComponent(subName));
 
       step2Btn.href = currentDeepLink;
       step2Btn.setAttribute("data-deeplink", currentDeepLink);
