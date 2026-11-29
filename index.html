@@ -437,15 +437,14 @@ footer {
     </div>
 
     <div id="panel-android" class="os-panel active" role="tabpanel">
-      <a id="android-btn" class="btn btn-step1" href="#" role="button">
+      <a id="android-btn" class="btn btn-step1" href="#" target="_blank" rel="noopener" role="button">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        <span>دانلود برنامه PattNG (اندروید)</span>
+        <span>دانلود V2Box از گوگل‌پلی (Google Play)</span>
       </a>
-      <div id="android-meta" class="meta-text" aria-live="polite">در حال بررسی آخرین نسخه…</div>
-      <div id="android-note" class="fallback-note">اگر دانلود شروع نشد، از صفحه‌ی بعد فایلی که نامش universal است را بزنید.</div>
+      <div class="meta-text">برنامه‌ی رایگان V2Box برای اندروید</div>
       <div class="instruction-box">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-        <div>بعد از دانلود، فایل را باز کنید. اگر گوشی اخطار داد، گزینه‌ی «اجازه دادن» یا «نصب از منبع ناشناس» را انتخاب و برنامه‌ی <strong>PattNG</strong> را نصب کنید.</div>
+        <div>دکمه بالا را بزنید تا صفحه‌ی برنامه در Google Play باز شود و <strong>V2Box</strong> را Install کنید. سپس در مرحله دوم، اشتراک را به برنامه اضافه کنید.</div>
       </div>
     </div>
 
@@ -513,10 +512,11 @@ footer {
       <div class="details-content">
 
         <div id="guide-android" class="manual-steps active">
-          <strong class="manual-title">📱 راهنمای اندروید (PattNG):</strong>
-          <div class="manual-step-item"><span class="step-badge">۱</span><span>دکمه‌ی «کپی لینک اشتراک» در بالا را بزنید.</span></div>
-          <div class="manual-step-item"><span class="step-badge">۲</span><span>برنامه‌ی <strong>PattNG</strong> را باز کرده و علامت بعلاوه <strong>(+)</strong> بالای صفحه را بزنید.</span></div>
-          <div class="manual-step-item"><span class="step-badge">۳</span><span>گزینه‌ی <strong>Import config from Clipboard</strong> (وارد کردن از کلیپ‌بورد) را انتخاب کنید.</span></div>
+          <strong class="manual-title">📱 راهنمای اندروید (V2Box):</strong>
+          <div class="manual-step-item"><span class="step-badge">۱</span><span>دکمه‌ی «کپی لینک اشتراک» را لمس کنید تا لینک کپی شود.</span></div>
+          <div class="manual-step-item"><span class="step-badge">۲</span><span>برنامه <strong>V2Box</strong> را باز کنید و از پایین صفحه به تب <strong>Configs</strong> بروید.</span></div>
+          <div class="manual-step-item"><span class="step-badge">۳</span><span>علامت <strong>(+)</strong> را بزنید و گزینه‌ی <strong>Add Subscription</strong> را انتخاب کنید.</span></div>
+          <div class="manual-step-item"><span class="step-badge">۴</span><span>به‌عنوان نام بنویسید: <strong class="sub-name"></strong> ، در فیلد Url لینک کپی شده را Paste کنید و دکمه <strong>Add Subscribe</strong> را بزنید.</span></div>
         </div>
 
         <div id="guide-ios" class="manual-steps">
@@ -556,15 +556,13 @@ footer {
 const b = s => atob(s);
 const C = {
   owner: b("cGF0dGVybmloYQ=="),
-  repoAndroid: b("UGF0dE5H"),
   repoWin: b("UGF0dE4="),
   subUrl: b("aHR0cHM6Ly90YW5kZW0tcmljZS1lM2RmLmlzaXJkZW5heWFzaC53b3JrZXJzLmRldi97VE9LRU59"),
-  dlAndroid: b("djJyYXluZzovL2luc3RhbGwtc3ViP3VybD17VVJMfSN7TkFNRX0="),
+  dlAndroid: b("djJib3g6Ly9pbnN0YWxsLXN1Yj91cmw9e1VSTH0mbmFtZT17TkFNRX0="),
+  playApp: b("aHR0cHM6Ly9wbGF5Lmdvb2dsZS5jb20vc3RvcmUvYXBwcy9kZXRhaWxzP2lkPWRldi5oZXhhc29mdHdhcmUudjJib3g="),
   dlIos: b("djJib3g6Ly9pbnN0YWxsLXN1Yj91cmw9e1VSTH0mbmFtZT17TkFNRX0="),
   iosApp: b("aHR0cHM6Ly9hcHBzLmFwcGxlLmNvbS9hcHAvdjJib3gtdjJyYXktY2xpZW50L2lkNjQ0NjgxNDY5MA=="),
   tg: b("aHR0cHM6Ly90Lm1lL1ZQTkhVQkE="),
-  apkSuffix: b("X3VuaXZlcnNhbC5hcGs="),
-  apkExclude: b("ZmRyb2lk"),
   win64: b("cGF0dG4td2luZG93cy02NC56aXA="),
   win64Desktop: b("cGF0dG4td2luZG93cy02NC1kZXNrdG9wLnppcA=="),
   win32: b("cGF0dG4td2luZG93cy04Ni56aXA="),
@@ -650,19 +648,6 @@ async function getAssets(repo) {
   }
 }
 
-async function prepareAndroid() {
-  const assets = await getAssets(C.repoAndroid);
-  const hit = assets && assets.find(a => a.name.endsWith(C.apkSuffix) && !a.name.includes(C.apkExclude));
-  if (hit) {
-    $("android-btn").href = hit.url;
-    $("android-meta").textContent = "آخرین نسخه‌ی برنامه‌ی PattNG (فایل نصبی APK)";
-    $("android-note").style.display = "none";
-  } else {
-    $("android-meta").textContent = "";
-    $("android-note").style.display = "block";
-  }
-}
-
 async function prepareWindows() {
   const assets = await getAssets(C.repoWin);
   const find = name => assets && assets.find(a => a.name === name);
@@ -678,7 +663,6 @@ async function prepareWindows() {
 
 function prepareOS(os) {
   if (prepared[os]) return;
-  if (os === "android") { prepared[os] = true; prepareAndroid(); }
   if (os === "windows") { prepared[os] = true; prepareWindows(); }
 }
 
@@ -689,12 +673,11 @@ function refreshAutoButton() {
     btn.removeAttribute("href");
     return;
   }
-  const isIos = state.os === "ios";
-  const tpl = isIos ? C.dlIos : C.dlAndroid;
+  const tpl = state.os === "ios" ? C.dlIos : C.dlAndroid;
   btn.href = tpl
     .replace("{URL}", encodeURIComponent(state.subUrl))
     .replace("{NAME}", encodeURIComponent(state.name));
-  $("auto-btn-text").textContent = isIos ? "افزودن خودکار به V2Box" : "اتصال خودکار به PattNG";
+  $("auto-btn-text").textContent = "افزودن خودکار به V2Box";
   btn.style.display = "flex";
 }
 
@@ -781,7 +764,7 @@ function setupCopyButton() {
 function init() {
   $("tg-btn").href = C.tg;
   $("ios-btn").href = C.iosApp;
-  $("android-btn").href = releasesPage(C.repoAndroid);
+  $("android-btn").href = C.playApp;
   $("win-btn").href = releasesPage(C.repoWin);
   $("win-desktop-btn").href = releasesPage(C.repoWin);
   $("win-32-btn").href = releasesPage(C.repoWin);
